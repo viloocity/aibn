@@ -45,6 +45,86 @@
       "10.1000/182"
     ]
   },
+  "manifestations": [
+    {
+      "form": "print",
+      "editionLabel": "Second edition",
+      "identifiers": {
+        "isbn": [
+          "978-1-11-111111-3"
+        ]
+      },
+      "services": [
+        {
+          "type": "order",
+          "url": "https://books.noorderhaven.example/order/978-1-11-111111-3",
+          "channel": "Noorderhaven Books"
+        }
+      ]
+    },
+    {
+      "form": "ebook",
+      "identifiers": {
+        "isbn": [
+          "978-1-11-222222-1"
+        ]
+      },
+      "services": [
+        {
+          "type": "order",
+          "url": "https://books.noorderhaven.example/order/978-1-11-222222-1",
+          "channel": "Noorderhaven Books"
+        }
+      ]
+    },
+    {
+      "form": "excerpt",
+      "identifiers": {
+        "doi": [
+          "10.1000/182"
+        ]
+      },
+      "services": [
+        {
+          "type": "access",
+          "url": "https://review.noorderhaven.example/first-light-excerpt",
+          "channel": "Noorderhaven Review"
+        }
+      ]
+    },
+    {
+      "form": "print-on-demand",
+      "identifiers": {
+        "sku": [
+          "GAL-POD-0092"
+        ]
+      },
+      "services": [
+        {
+          "type": "order",
+          "url": "https://gallery-pod.example/order/GAL-POD-0092",
+          "channel": "Gallery POD"
+        }
+      ]
+    },
+    {
+      "form": "platform-page",
+      "services": [
+        {
+          "type": "access",
+          "url": "https://kunstaap.example/first-light",
+          "channel": "Kunstaap platform"
+        }
+      ]
+    }
+  ],
+  "services": [
+    {
+      "type": "subscribe",
+      "url": "https://feeds.noorderhaven.example/first-light",
+      "channel": "Noorderhaven Books"
+    }
+  ],
   "supersedes": [
     "urn:aibn:example:first-light-7a"
   ],
