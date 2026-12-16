@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://aibn.viloocity.press/schema/aibn-record-1.1.0.json",
+  "$id": "https://aibn.viloocity.press/schema/aibn-record-1.2.0.json",
   "title": "AIBN record",
-  "description": "Machine-readable registration template and public record schema for AI Bibliographic Names (AIBN), as specified in the 'aibn' URN namespace registration. The document root validates the public registry record returned by the lookup API. The submission payload (what a holder sends when recording a work) is validated against '#/$defs/submission'. Manifestation data (formats, editions, availability) is deliberately absent; see Granularity in the namespace registration. A retracted record (tombstone) retains at minimum the identifier, its status, and the registration date; further holder metadata is retained only where lawful (Registration Rules 13.3), so the holder-metadata requirements below apply only to active and superseded records. The custom annotation keyword 'x-visibility' marks each field 'public' (published in the record), 'private' (collected, never published), or 'registry' (assigned or maintained by the Registry Operator, not settable by holders). The companion JSON-LD context is carried under 'x-jsonld-context' and published verbatim, as a standalone context document, at https://aibn.viloocity.press/schema/aibn-context-1.1.0.jsonld.",
-  "$comment": "Version 1.1.0 (additive; see Versioning below). This schema is the [AIBN-SCHEMA] document cited by the urn:aibn namespace registration and the AIBN Registration Rules. New in 1.1.0: the optional, always-public 'subjects' field — work-level subject classification in a named scheme (Thema, the registry's example scheme; BISAC codes are equally accepted). Version 1.0.0 is the initial version. Procedural validations beyond this schema: BCP 47 tag validity and canonicalization (including grandfathered and irregular tags), ISBN-13 group structure and check digit, ISNI and ORCID checksums, MIME type registry membership, Thema subject-code membership (against the registry's embedded snapshot of the Thema list published by EDItEUR; the BISAC Subject Headings List is licensed by BISG and is not embedded, so BISAC codes are checked for format only), and rejection of duplicate pub-segments within a reg-segment (the database rejects duplicates; the Registry Operator assigns reg-segments and never reassigns either segment type). Versioning: additive changes are minor versions; removals or semantic changes are major versions; the version is carried in $id. No version has been published; the required, always-public degreeOfAiInvolvement and the visibility election scoped to 'description' and 'aiSystem' were fixed before first publication, and 'subjects' was added before first publication, so no published version ever differed. Registry-maintained fields (aibn, regSegment, status, registrationDate, supersededBy, related) are never accepted from holders; the holder mints pubSegment within its own reg-segment.",
+  "description": "Machine-readable registration template and public record schema for AI Bibliographic Names (AIBN), as specified in the 'aibn' URN namespace registration. The document root validates the public registry record returned by the lookup API. The submission payload (what a holder sends when recording a work, and when later depositing manifestation references or service endpoints) is validated against '#/$defs/submission'. The record may carry structured references to the work's manifestations and to the service endpoints (order, subscribe, access, license) exposed for them by channels - the trade payload: manifestation references with their channel identifiers (ISBN, DOI, SKU, HTTPS URL) and per-manifestation service endpoints, plus work-level service endpoints. The registry assigns no manifestation identifiers of its own and carries no price, stock, or availability: availability is a property of resolution targets - the channels - not of the registry record (Granularity in the namespace registration). A retracted record (tombstone) retains at minimum the identifier, its status, and the registration date; further holder metadata is retained only where lawful (Registration Rules 13.3), so the holder-metadata requirements below apply only to active and superseded records. The custom annotation keyword 'x-visibility' marks each field 'public' (published in the record), 'private' (collected, never published), or 'registry' (assigned or maintained by the Registry Operator, not settable by holders). The companion JSON-LD context is carried under 'x-jsonld-context' and published verbatim, as a standalone context document, at https://aibn.viloocity.press/schema/aibn-context-1.2.0.jsonld.",
+  "$comment": "Version 1.1.0 (additive; see Versioning below). This schema is the [AIBN-SCHEMA] document cited by the urn:aibn namespace registration and the AIBN Registration Rules. New in 1.2.0: the optional, always-public 'manifestations' (structured manifestation references: form, optional edition label, channel identifiers, per-manifestation service endpoints) and 'services' (work-level service endpoints), both submittable by the holder - including as later deposits and channel updates, each of which the registry records as an event-log entry; the registry-maintained 'eventLog' (the per-record public event feed a subscription binds to; never accepted from holders, and returned by the lookup API and the bulk export); and the service-endpoint vocabulary - order, subscribe, access, license - a controlled vocabulary extended only by new versions of this schema. The 'references' field is retained unchanged as the simple cross-reference path; manifestation references are its structured counterpart and may carry the same identifiers. New in 1.1.0: the optional, always-public 'subjects' field — work-level subject classification in a named scheme (Thema, the registry's default scheme; BISAC codes are equally accepted). Version 1.0.0 is the initial version. Procedural validations beyond this schema: BCP 47 tag validity and canonicalization (including grandfathered and irregular tags), ISBN-13 group structure and check digit, ISNI and ORCID checksums, MIME type registry membership, Thema subject-code membership (against the registry's embedded snapshot of the Thema list published by EDItEUR; the BISAC Subject Headings List is licensed by BISG and is not embedded, so BISAC codes are checked for format only), and rejection of duplicate pub-segments within a reg-segment (the database rejects duplicates; the Registry Operator assigns reg-segments and never reassigns either segment type), HTTPS-only syntactic validation of manifestation and endpoint URLs, periodic endpoint link-checks (a 2xx or 3xx response records lastVerifiedDate; reachability at a moment in time is reported, never guaranteed), and rejection of exact-duplicate manifestation entries within a record. Versioning: additive changes are minor versions; removals or semantic changes are major versions; the version is carried in $id. No version has been published; the required, always-public degreeOfAiInvolvement and the visibility election scoped to 'description' and 'aiSystem' were fixed before first publication, and 'subjects', 'manifestations', 'services', and 'eventLog' were added before first publication, so no published version ever differed. Registry-maintained fields (aibn, regSegment, status, registrationDate, supersededBy, related, eventLog, and the lastVerifiedDate within each service endpoint) are never accepted from holders; the holder mints pubSegment within its own reg-segment.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -118,6 +118,14 @@
       "$ref": "#/$defs/references",
       "x-visibility": "public"
     },
+    "manifestations": {
+      "$ref": "#/$defs/manifestations",
+      "x-visibility": "public"
+    },
+    "services": {
+      "$ref": "#/$defs/services",
+      "x-visibility": "public"
+    },
     "supersedes": {
       "$ref": "#/$defs/aibnList",
       "description": "AIBNs of previous versions superseded by this work. Holder-declared; existence verified by the registry.",
@@ -157,6 +165,10 @@
           }
         }
       }
+    },
+    "eventLog": {
+      "$ref": "#/$defs/eventLog",
+      "x-visibility": "registry"
     }
   },
   "allOf": [
@@ -210,9 +222,11 @@
         "@type": "@id"
       },
       "related": "dcterms:relation",
+      "manifestations": "schema:workExample",
+      "services": "schema:potentialAction",
       "CreativeWork": "schema:CreativeWork"
     },
-    "$comment": "The lookup API's default representation serializes public records with this context; fields without an explicit term resolve under @vocab. This context is published verbatim at https://aibn.viloocity.press/schema/aibn-context-1.1.0.jsonld (AIBN_Context_v1.0.0.jsonld). Subject codes map to dcterms:subject; the nested scheme and code terms resolve under @vocab. Fields that are deliberately AIBN-local — responsibleParty and penName (responsibility is defined by this namespace and deliberately not equated with authorship), degreeOfAiInvolvement, aiSystem, status, regSegment, pubSegment, registrationDate, formOfWork, creationCarrier, references — intentionally resolve under @vocab rather than to approximate standard terms."
+    "$comment": "The lookup API's default representation serializes public records with this context; fields without an explicit term resolve under @vocab. This context is published verbatim at https://aibn.viloocity.press/schema/aibn-context-1.2.0.jsonld (AIBN_Context_v1.1.0.jsonld). Subject codes map to dcterms:subject; the nested scheme and code terms resolve under @vocab. Fields that are deliberately AIBN-local — responsibleParty and penName (responsibility is defined by this namespace and deliberately not equated with authorship), degreeOfAiInvolvement, aiSystem, status, regSegment, pubSegment, registrationDate, formOfWork, creationCarrier, references — intentionally resolve under @vocab rather than to approximate standard terms. Manifestation references map to schema:workExample (schema.org's term for an instance of a work as it manifests in a published form), and service endpoints to schema:potentialAction (the action-family umbrella; an order endpoint is a potential BuyAction); the nested form, editionLabel, identifiers, sku, url, and channel terms resolve under @vocab. The registry-maintained eventLog resolves under @vocab, like status and registrationDate."
   },
   "$defs": {
     "segment": {
@@ -263,7 +277,7 @@
       "items": {
         "$ref": "#/$defs/subjectEntry"
       },
-      "description": "Work-level subject classification in a named scheme. Thema (as published by EDItEUR, https://www.editeur.org/151/Thema) is the registry's example scheme; BISAC Subject Headings (Book Industry Study Group, https://www.bisg.org/bisac-subject-codes) are equally accepted. Validation is scheme-aware (Registration Rules 6.4): every code is validated for the format of its declared scheme, and Thema codes are additionally verified against the registry's embedded snapshot of the Thema code list (v1.7.0, issued 2026-10-20) — a code published after the snapshot is rejected until the snapshot is updated; the BISAC Subject Headings List is licensed by BISG and is not embedded, so BISAC codes are validated for format only. Whether a code suits the work is the holder's declaration (Registration Rules 6.2). Subject codes are bibliographic constants of the work and are always public (Registration Rules 6.5); they cannot be elected non-public. Example: [{\"scheme\": \"THEMA\", \"code\": \"FL\"}] (Thema: Science fiction)."
+      "description": "Work-level subject classification in a named scheme. Thema (as published by EDItEUR, https://www.editeur.org/151/Thema) is the registry's default scheme; BISAC Subject Headings (Book Industry Study Group, https://www.bisg.org/bisac-subject-codes) are equally accepted. Validation is scheme-aware (Registration Rules 6.4): every code is validated for the format of its declared scheme, and Thema codes are additionally verified against the registry's embedded snapshot of the Thema code list (v1.7.0, issued 2026-10-20) — a code published after the snapshot is rejected until the snapshot is updated; the BISAC Subject Headings List is licensed by BISG and is not embedded, so BISAC codes are validated for format only. Whether a code suits the work is the holder's declaration (Registration Rules 6.2). Subject codes are bibliographic constants of the work and are always public (Registration Rules 6.5); they cannot be elected non-public. Example: [{\"scheme\": \"THEMA\", \"code\": \"FL\"}] (Thema: Science fiction)."
     },
     "subjectEntry": {
       "type": "object",
@@ -439,6 +453,205 @@
       },
       "description": "Identifiers for the same work or its manifestations (ISBN, DOI); identifiers for persons named in the record (ISNI, ORCID) are carried on responsibleParty and penName."
     },
+    "manifestations": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/manifestation"
+      },
+      "description": "Structured references to known manifestations of this work, each naming the identifiers that identify it in the channel's systems (ISBN, DOI, SKU, HTTPS URL) and the service endpoints exposed for it. The registry assigns no manifestation identifiers of its own (Granularity in the namespace registration); it references the identifiers of format-level systems and points to the channels that carry the work. Deliberately carries no price, stock, or availability. Entries are deposited by the holder at recording or afterwards (Registration Rules 6.6); exact-duplicate entries are rejected procedurally."
+    },
+    "manifestation": {
+      "type": "object",
+      "required": [
+        "form"
+      ],
+      "minProperties": 2,
+      "additionalProperties": false,
+      "properties": {
+        "form": {
+          "$ref": "#/$defs/manifestationForm"
+        },
+        "editionLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Edition or variant label as the holder states it, e.g., 'Second edition, expanded', 'Dutch translation'."
+        },
+        "identifiers": {
+          "$ref": "#/$defs/manifestationIdentifiers"
+        },
+        "services": {
+          "$ref": "#/$defs/services"
+        }
+      },
+      "description": "One manifestation of the work: the form it takes at a channel, the identifiers that name it there, and the endpoints on offer there. Besides 'form', at least one further property must be present."
+    },
+    "manifestationForm": {
+      "type": "string",
+      "enum": [
+        "print",
+        "ebook",
+        "audiobook",
+        "print-on-demand",
+        "gallery-print",
+        "excerpt",
+        "video",
+        "software-build",
+        "dataset-distribution",
+        "platform-page",
+        "other"
+      ],
+      "description": "The physical or digital form of the manifestation. A controlled vocabulary, extended only by new versions of this schema; 'other' covers forms not yet enumerated."
+    },
+    "manifestationIdentifiers": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "isbn": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^97[89][0-9- ]{10,16}$"
+          },
+          "description": "ISBN-13 identifying this manifestation, hyphenated or not; group structure and check digit validated procedurally."
+        },
+        "doi": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^10\\.[0-9]{4,9}/\\S+$"
+          },
+          "description": "DOI identifying this manifestation or its version of record."
+        },
+        "sku": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "description": "Stock-keeping unit or product code under which the channel offers this manifestation (e.g., a print-on-demand product ID)."
+        },
+        "url": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^https://[^\\s]+$",
+            "maxLength": 512
+          },
+          "description": "HTTPS URL of the manifestation's page at the channel (e.g., a platform page). Validated syntactically and link-checked procedurally."
+        }
+      },
+      "description": "Identifiers that name this manifestation in the channel's systems; at least one is required when 'identifiers' is present."
+    },
+    "services": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/service"
+      },
+      "description": "Service endpoints exposed for the work (work level) or for one manifestation (manifestation level): where a buyer can transact or engage. The registry never transacts, holds no stock, and sets no price (Registration Rules 6.6); it points to the channels that do."
+    },
+    "service": {
+      "type": "object",
+      "required": [
+        "type",
+        "url"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "$ref": "#/$defs/serviceType"
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://[^\\s]+$",
+          "maxLength": 512,
+          "description": "HTTPS endpoint at the channel: checkout page, subscription flow, access page, or license desk."
+        },
+        "channel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Human-readable name of the channel (bookseller, platform, license desk) that operates the endpoint, as declared by the holder."
+        },
+        "lastVerifiedDate": {
+          "type": "string",
+          "format": "date",
+          "x-visibility": "registry",
+          "description": "Date of the registry's most recent link check of this endpoint (a 2xx or 3xx response). Reports reachability at a moment in time; never a guarantee of availability, price, or stock. Registry-maintained; not accepted from holders."
+        }
+      },
+      "description": "One service endpoint on the record."
+    },
+    "serviceType": {
+      "type": "string",
+      "enum": [
+        "order",
+        "subscribe",
+        "access",
+        "license"
+      ],
+      "description": "The service-endpoint vocabulary (Registration Rules 6.6): 'order' - the channel takes payment for this manifestation; 'subscribe' - recurring access to the work or a series it belongs to; 'access' - read, watch, or listen now, free or gated; 'license' - rights and licensing desk. A controlled vocabulary, extended only by new versions of this schema."
+    },
+    "eventLog": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/eventLogEntry"
+      },
+      "description": "The record's public event log: the append-only feed of material record events (registration, manifestation deposits, endpoint updates, status changes), maintained by the Registry Operator from the database change log and returned by the lookup API and the bulk export. This is the feed a subscription binds to. A 'registered' entry exists for every record. Never accepted from holders. The lookup API serves the most recent entries; the bulk export carries the full log."
+    },
+    "eventLogEntry": {
+      "type": "object",
+      "required": [
+        "date",
+        "type"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "date": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Date and time of the event as recorded by the registry."
+        },
+        "type": {
+          "$ref": "#/$defs/eventType"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "One-line description of the event, e.g., 'Gallery print-on-demand - SKU GAL-POD-0092, order endpoint added'."
+        }
+      },
+      "description": "One entry in the record's event log."
+    },
+    "eventType": {
+      "type": "string",
+      "enum": [
+        "registered",
+        "manifestation-added",
+        "manifestation-updated",
+        "service-endpoint-updated",
+        "status-changed"
+      ],
+      "description": "Event types published in the event log: 'registered' - the work was recorded (the first entry of every log); 'manifestation-added' and 'manifestation-updated' - a manifestation deposit or correction; 'service-endpoint-updated' - an endpoint added, replaced, or removed; 'status-changed' - a lifecycle transition. A controlled vocabulary, extended only by new versions of this schema."
+    },
     "contact": {
       "type": "object",
       "required": [
@@ -473,9 +686,78 @@
         ]
       }
     },
+    "servicesSubmission": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/serviceSubmission"
+      },
+      "description": "Service endpoints as submitted by the holder. lastVerifiedDate is absent by design: it is registry-maintained, set after the registry's first link check."
+    },
+    "serviceSubmission": {
+      "type": "object",
+      "required": [
+        "type",
+        "url"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "$ref": "#/$defs/serviceType"
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://[^\\s]+$",
+          "maxLength": 512
+        },
+        "channel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        }
+      },
+      "description": "One service endpoint as submitted: the type and the HTTPS URL, optionally the channel name. The registry sets lastVerifiedDate after its first link check; it is never accepted from holders."
+    },
+    "manifestationsSubmission": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/manifestationSubmission"
+      },
+      "description": "Manifestation references as submitted by the holder. lastVerifiedDate inside endpoints is absent by design: registry-maintained."
+    },
+    "manifestationSubmission": {
+      "type": "object",
+      "required": [
+        "form"
+      ],
+      "minProperties": 2,
+      "additionalProperties": false,
+      "properties": {
+        "form": {
+          "$ref": "#/$defs/manifestationForm"
+        },
+        "editionLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "identifiers": {
+          "$ref": "#/$defs/manifestationIdentifiers"
+        },
+        "services": {
+          "$ref": "#/$defs/servicesSubmission"
+        }
+      },
+      "description": "One manifestation reference as submitted: the same shape as the record's manifestation, without registry-maintained fields."
+    },
     "submission": {
       "type": "object",
-      "description": "Payload submitted by a holder when recording a work. The holder mints pubSegment within its reg-segment; registry-maintained fields (aibn, regSegment, status, registrationDate, supersededBy, related) are absent by design, and unknown keys are rejected.",
+      "description": "Payload submitted by a holder when recording a work, or later when depositing or updating manifestation references and service endpoints. The holder mints pubSegment within its reg-segment; registry-maintained fields (aibn, regSegment, status, registrationDate, supersededBy, related, eventLog, and lastVerifiedDate within endpoints) are absent by design, and unknown keys are rejected.",
       "required": [
         "title",
         "workType",
@@ -533,6 +815,12 @@
         },
         "references": {
           "$ref": "#/$defs/references"
+        },
+        "manifestations": {
+          "$ref": "#/$defs/manifestationsSubmission"
+        },
+        "services": {
+          "$ref": "#/$defs/servicesSubmission"
         },
         "supersedes": {
           "$ref": "#/$defs/aibnList"
