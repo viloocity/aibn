@@ -1,5 +1,5 @@
 {
-  "@context": "https://aibn.viloocity.press/schema/aibn-context-1.1.0.jsonld",
+  "@context": "https://aibn.viloocity.press/schema/aibn-context-1.2.0.jsonld",
   "@type": "CreativeWork",
   "aibn": "urn:aibn:example:first-light-7b",
   "regSegment": "example",
@@ -48,6 +48,129 @@
       "10.1000/182"
     ]
   },
+  "manifestations": [
+    {
+      "form": "print",
+      "editionLabel": "Second edition",
+      "identifiers": {
+        "isbn": [
+          "978-1-11-111111-3"
+        ]
+      },
+      "services": [
+        {
+          "type": "order",
+          "url": "https://books.noorderhaven.example/order/978-1-11-111111-3",
+          "channel": "Noorderhaven Books",
+          "lastVerifiedDate": "2026-12-08"
+        }
+      ],
+      "addedDate": "2026-11-02T10:05:00Z"
+    },
+    {
+      "form": "ebook",
+      "identifiers": {
+        "isbn": [
+          "978-1-11-222222-1"
+        ]
+      },
+      "services": [
+        {
+          "type": "order",
+          "url": "https://books.noorderhaven.example/order/978-1-11-222222-1",
+          "channel": "Noorderhaven Books",
+          "lastVerifiedDate": "2026-12-08"
+        }
+      ],
+      "addedDate": "2026-11-02T10:05:00Z"
+    },
+    {
+      "form": "excerpt",
+      "identifiers": {
+        "doi": [
+          "10.1000/182"
+        ]
+      },
+      "services": [
+        {
+          "type": "access",
+          "url": "https://review.noorderhaven.example/first-light-excerpt",
+          "channel": "Noorderhaven Review",
+          "lastVerifiedDate": "2026-12-08"
+        }
+      ],
+      "addedDate": "2026-11-09T14:12:00Z"
+    },
+    {
+      "form": "print-on-demand",
+      "identifiers": {
+        "sku": [
+          "GAL-POD-0092"
+        ]
+      },
+      "services": [
+        {
+          "type": "order",
+          "url": "https://gallery-pod.example/order/GAL-POD-0092",
+          "channel": "Gallery POD",
+          "lastVerifiedDate": "2026-12-08"
+        }
+      ],
+      "addedDate": "2026-11-30T09:40:00Z"
+    },
+    {
+      "form": "platform-page",
+      "services": [
+        {
+          "type": "access",
+          "url": "https://kunstaap.example/first-light",
+          "channel": "Kunstaap platform",
+          "lastVerifiedDate": "2026-12-08"
+        }
+      ],
+      "addedDate": "2026-11-30T09:40:00Z"
+    }
+  ],
+  "services": [
+    {
+      "type": "subscribe",
+      "url": "https://feeds.noorderhaven.example/first-light",
+      "channel": "Noorderhaven Books",
+      "lastVerifiedDate": "2026-12-08"
+    }
+  ],
+  "eventLog": [
+    {
+      "date": "2026-10-26T09:15:00Z",
+      "type": "registered",
+      "summary": "Work recorded with minimum metadata and references to the print ISBN and the excerpt DOI."
+    },
+    {
+      "date": "2026-11-02T10:05:00Z",
+      "type": "manifestation-added",
+      "summary": "Print (Second edition) and ebook manifestations added, each with an order endpoint at Noorderhaven Books."
+    },
+    {
+      "date": "2026-11-09T14:12:00Z",
+      "type": "manifestation-added",
+      "summary": "Magazine excerpt manifestation added with an access endpoint at Noorderhaven Review."
+    },
+    {
+      "date": "2026-11-30T09:40:00Z",
+      "type": "manifestation-added",
+      "summary": "Gallery print-on-demand (SKU GAL-POD-0092) and platform page added with order and access endpoints."
+    },
+    {
+      "date": "2026-11-30T09:41:00Z",
+      "type": "service-endpoint-updated",
+      "summary": "Work-level subscribe feed (Noorderhaven Books) added to the record."
+    },
+    {
+      "date": "2026-12-08T06:00:00Z",
+      "type": "service-endpoint-updated",
+      "summary": "Scheduled link check passed for all six endpoints; lastVerifiedDate refreshed."
+    }
+  ],
   "supersedes": [
     "urn:aibn:example:first-light-7a"
   ],
