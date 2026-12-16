@@ -26,6 +26,8 @@
       "@type": "@id"
     },
     "related": "dcterms:relation",
+    "manifestations": "schema:workExample",
+    "services": "schema:potentialAction",
     "CreativeWork": "schema:CreativeWork"
   }
 }
