@@ -471,6 +471,12 @@
       "minProperties": 2,
       "additionalProperties": false,
       "properties": {
+        "addedDate": {
+          "type": "string",
+          "format": "date-time",
+          "readOnly": true,
+          "description": "Date and time at which this manifestation reference was first added to the registry record. Assigned and maintained by the Registry Operator."
+        },
         "form": {
           "$ref": "#/$defs/manifestationForm"
         },
