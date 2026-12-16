@@ -1,13 +1,105 @@
-name: validate
-on: [push, pull_request]
+name: Validate AIBN Metadata Schema
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
 jobs:
   validate:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 20 }
-      - run: npm install -g ajv-cli
-      - run: ajv compile -s schema/aibn-record.schema.json --spec=draft2020
-      - run: ajv validate -s schema/aibn-record.schema.json -d "schema/examples/record-example.json" --spec=draft2020
-      - run: ajv validate -s schema/aibn-submission.schema.json -r schema/aibn-record.schema.json -d "schema/examples/submission-example.json" --spec=draft2020
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install validation dependencies
+        run: npm install --no-save ajv@8 ajv-formats@3
+
+      - name: Validate AIBN schema and examples
+        run: |
+          node <<'EOF'
+          const Ajv2020 = require("ajv/dist/2020");
+          const addFormats = require("ajv-formats");
+          const fs = require("node:fs");
+
+          const ajv = new Ajv2020({
+            allErrors: true,
+            strictSchema: true,
+            strictTypes: "log"
+          });
+
+          addFormats(ajv);
+
+          // Register AIBN-specific annotation keywords
+          ajv.addKeyword("x-visibility");
+          ajv.addKeyword("x-jsonld-context");
+
+          function loadJSON(path) {
+            return JSON.parse(fs.readFileSync(path, "utf8"));
+          }
+
+          const schema = loadJSON(
+            "schema/AIBN_Metadata_Schema.json"
+          );
+
+          const record = loadJSON(
+            "schema/examples/record-example.json"
+          );
+
+          const submission = loadJSON(
+            "schema/examples/submission-example.json"
+          );
+
+          console.log("Schema:", schema.$id);
+
+          // Compile the complete metadata schema
+          const validateRecord = ajv.compile(schema);
+          console.log("PASS: Metadata schema compiled");
+
+          // Compile the embedded submission schema
+          const validateSubmission = ajv.compile({
+            $ref: schema.$id + "#/$defs/submission"
+          });
+
+          console.log("PASS: Submission schema compiled");
+
+          let failed = false;
+
+          function validate(name, validator, data) {
+            if (validator(data)) {
+              console.log("PASS:", name);
+            } else {
+              console.error("FAIL:", name);
+              console.error(
+                JSON.stringify(validator.errors, null, 2)
+              );
+              failed = true;
+            }
+          }
+
+          validate("Record example", validateRecord, record);
+          validate(
+            "Submission example",
+            validateSubmission,
+            submission
+          );
+
+          // Check JSON-LD syntax
+          loadJSON("schema/AIBN_Context.jsonld");
+          console.log("PASS: JSON-LD syntax");
+
+          if (failed) {
+            process.exit(1);
+          }
+
+          console.log("All AIBN validation checks passed.");
+          EOF
