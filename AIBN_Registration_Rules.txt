@@ -13,7 +13,7 @@ for the Registrant under the operating agreement (3.1)
 Version: 3 (draft)
 Effective date: upon incorporation of the Registrant (until then,
 version 1 of 6 November 2026 remains effective)
-Stable URL of this document: https://aibn.viloocity.press/docs/AIBN_Registration_Rules_v3_draft.txt
+Stable URL of this document: https://github.com/viloocity/aibn/blob/main/AIBN_Registration_Rules.txt
 Contact: aibn-admin@viloocity.press
 
 This document is the "AIBN Registration Rules" cited as [AIBN-RULES]
