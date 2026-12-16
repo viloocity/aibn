@@ -4,17 +4,22 @@ AIBN Registration Rules
 Operational rules for the assignment and administration of AIBNs in
 the urn:aibn namespace.
 
-Registry Operator: viloocity, a sole proprietorship (eenmanszaak) 
-registered in the Netherlands (KvK 99461056)
-Version: 1 (draft)
-Effective date: 6 November 2026
-Stable URL of this document: https://aibn.viloocity.press/docs/AIBN_Registration_Rules_v1_draft.txt
+Registrant (registry authority): Stichting AIBN Registry, a
+foundation (stichting) established under the laws of the Netherlands,
+statutory seat The Hague ('s-Gravenhage)
+Registry Operator: viloocity, a sole proprietorship (eenmanszaak)
+registered in the Netherlands (KvK 99461056), operating the registry
+for the Registrant under the operating agreement (3.1)
+Version: 3 (draft)
+Effective date: upon incorporation of the Registrant (until then,
+version 1 of 6 November 2026 remains effective)
+Stable URL of this document: https://aibn.viloocity.press/docs/AIBN_Registration_Rules_v3_draft.txt
 Contact: aibn-admin@viloocity.press
 
 This document is the "AIBN Registration Rules" cited as [AIBN-RULES]
 in the urn:aibn namespace registration. Terms defined there — work,
-holder, responsible party, reg-segment, pub-segment, AIBN, Registry
-Operator — are used here with the same meaning.
+holder, responsible party, reg-segment, pub-segment, AIBN,
+Registrant, Registry Operator — are used here with the same meaning.
 
 
 1. About this document
@@ -56,6 +61,11 @@ namespace registration is submitted.
 
   - Applicant: a natural person or legal entity applying for a
     reg-segment.
+  - Registrant: the URN registrant of the urn:aibn namespace named in
+    the namespace registration — Stichting AIBN Registry (3.1).
+  - Operating agreement: the written, published agreement between the
+    Registrant and the Registry Operator under which the Registry
+    Operator operates the registry on the Registrant's behalf (3.1).
   - Contact channel: a private, verifiable means by which the
     Registry Operator can reach a holder (section 4.3).
   - Recording: the entry of a pub-segment and its metadata into the
@@ -79,11 +89,13 @@ All other terms are used as defined in the namespace registration.
 3. The registry at a glance
 ---------------------------
 
-  - The Registry Operator is the sole authority for reg-segments: it
-    assigns them on application, guarantees their global uniqueness,
-    and never reassigns a reg-segment — including after a holder
-    becomes inactive or dissolves. The assignment function is not
-    delegated to third parties. The values "example", "test",
+  - The namespace is held by the Registrant, which is the sole
+    authority for reg-segments: reg-segments are assigned on
+    application through the Registry Operator, their global uniqueness
+    is guaranteed, and a reg-segment is never reassigned — including
+    after a holder becomes inactive or dissolves. The assignment
+    function is exercised only by the Registrant and, on its behalf,
+    by the Registry Operator (3.1). The values "example", "test",
     "invalid", and "reserved" are permanently reserved and are never
     assigned.
   - Within its reg-segment, a holder assigns pub-segments and
@@ -93,11 +105,39 @@ All other terms are used as defined in the namespace registration.
     recording, 5.6); the Registry Operator may itself act as a
     sponsoring holder.
   - The Registry Operator operates the AIBN database, the lookup API,
-    and the bulk export (section 11), maintains the escrow and
-    succession arrangements (section 14), and maintains the
-    Registration Rules and the Metadata Schema (section 16).
+    and the bulk export (section 11) and administers the escrow and
+    succession arrangements (section 14); the Registrant maintains the
+    Registration Rules and the Metadata Schema (section 16) and holds
+    the namespace and the registry data at all times.
   - The authoritative database (lookup API and bulk export) is the
     sole validity oracle for AIBNs.
+
+3.1 The Registrant and the Registry Operator. The Registrant,
+Stichting AIBN Registry, is a Dutch foundation (stichting)
+without members or shareholders: it cannot distribute assets to
+founders or directors, and on dissolution its assets pass to an
+institution with a related object, the namespace and the registry
+data being transferred to a suitable successor institution. Operation
+of the registry is delegated to the Registry Operator under a written
+operating agreement, concluded at arm's length and published with the
+registry documentation; the Registry Operator acts on the
+Registrant's behalf in the operational matters governed by these
+Rules, including the processing of applications (section 4), the
+operation of the database, the lookup API, and the bulk export
+(section 11), and the execution of decisions under sections 5, 9,
+and 12.
+
+At the effective date of this version, the Registry Operator is
+viloocity, a sole proprietorship (eenmanszaak) registered in the
+Netherlands (KvK 99461056). The Registrant contemplates the transfer
+of operation to viloocity B.V., a Dutch private company with limited
+liability, upon its incorporation, anticipated in 2027. A change of
+Registry Operator is effected by the Registrant, is published in the
+governance change log, and is recorded in a new version of this
+document; it does not change the Registrant, does not affect any
+reg-segment, record, or holder obligation, and is not a namespace
+change under [RFC8141]. The Registrant's KvK number will be recorded
+in this subsection upon incorporation.
 
 
 4. Obtaining a reg-segment
@@ -143,12 +183,13 @@ holder MAY designate a secondary contact channel for continuity.
 
 4.4 Verification and assignment. The Registry Operator verifies the
 completeness of the application and the functionality of the contact
-channel, then assigns the reg-segment. Complete applications are
-acknowledged within 7 business days and decided within 30 calendar
-days. The applicant does not choose the reg-segment string: segments
-are opaque codes with no embedded meaning, and requests for
-particular values are not accepted. Assignment of a reg-segment
-conveys no right in, or endorsement of, the holder or its works.
+channel, then assigns the reg-segment on the Registrant's behalf.
+Complete applications are acknowledged within 7 business days and
+decided within 30 calendar days. The applicant does not choose the
+reg-segment string: segments are opaque codes with no embedded
+meaning, and requests for particular values are not accepted.
+Assignment of a reg-segment conveys no right in, or endorsement of,
+the holder or its works.
 
 4.5 Refusal. The Registry Operator may refuse an application only
 where: (a) required information is missing, or verification of the
@@ -301,6 +342,53 @@ mirrors. The contact channel is always non-public. The Registry
 Operator publishes, alongside the bulk export, aggregate counts of
 non-public markings, which carry no record-level data. The public
 record is as defined in section 2.
+
+6.6 Manifestation references and service endpoints. A holder MAY
+declare, in a record, structured references to the work's
+manifestations and the service endpoints exposed for them by channels
+(the Metadata Schema's manifestations and services fields, in
+addition to the flat references field). Each manifestation reference
+states the form of the manifestation, the identifiers that name it
+in the channel's systems (ISBN, DOI, SKU, HTTPS URL), and optionally
+the endpoints offered there; service endpoints carry the controlled
+vocabulary of the Metadata Schema - order, subscribe, access,
+license - and MAY be declared at work level as well. The holder
+deposits manifestation references and endpoints at recording time or
+afterwards; each accepted deposit or update is entered in the
+record's public event log (the Metadata Schema's eventLog, derived
+from the database change log), and is otherwise metadata as supplied
+by the holder (6.2), corrected under 5.5. A channel itself MAY
+deposit endpoints for works it carries by acting as, or through, a
+sponsoring holder (5.6).
+
+The registry assigns no manifestation-level identifier. An ISBN,
+DOI, SKU or other external identifier supplied in a manifestation
+reference remains an identifier in its originating system. A
+manifestation reference does not constitute another AIBN.
+
+The registry's role is deliberately bounded. The Registry Operator
+validates format and completeness only, as elsewhere (6.4): endpoint
+URLs are HTTPS and syntactically valid, identifiers match the
+formats of their schemes, and exact-duplicate manifestation entries
+are rejected. The Operator link-checks endpoints periodically and
+publishes the date of the most recent successful check
+(lastVerifiedDate); a check reports reachability at a moment in
+time, never availability, price, or stock, none of which the record
+carries. The Operator does not adjudicate a channel's entitlement to
+trade a work, which remains between rights holders and channels
+under applicable law. The registry itself never transacts: it
+carries no stock and sets no price, and points to the channels that
+do. Manifestation references and service endpoints are always
+public; they cannot be marked non-public under 6.5, because other
+systems and registry features rely on them. The event log is
+maintained by the Registry Operator and is never accepted from
+holders; lastVerifiedDate likewise.
+
+At launch no fee is charged for deposits or updates (section 15). A
+future fee schedule adopted under section 15 may price manifestation
+deposits and channel updates as registration services, on the clock
+and under the publication, notice, and no-retroactivity rules of
+that section.
 
 
 7. Holder obligations
@@ -515,14 +603,22 @@ affected, the appeal and its outcome are entered in the record change
 log. Because no identifier is ever reassigned, an upheld appeal
 restores the record's previous status without loss of the identifier.
 If the appeal is rejected, the decision stands; nothing in these
-Rules limits remedies available under applicable law.
+Rules limits remedies available under applicable law. A rejection of
+an appeal may, within 30 days, be escalated to the Registrant, which
+reviews the decision as a governance matter and responds within a
+further 30 days; where the Registry Operator's own interest is
+affected, the Registrant's conflict-of-interest rules apply. The
+escalation and its outcome are entered in the record change log where
+a record is affected.
 
 
 13. Privacy, data protection, and retention
 -------------------------------------------
 
-13.1 Controller and principles. The Registry Operator acts as data
-controller for personal data it processes and complies with the
+13.1 Controller and principles. The Registrant is the data controller
+for personal data processed in the operation of the registry; the
+Registry Operator processes personal data on the Registrant's behalf,
+in accordance with the operating agreement, and complies with the
 General Data Protection Regulation (EU) 2016/679 (GDPR). Data is
 collected minimally, used for operating the registry, preventing
 abuse, and meeting legal obligations, and is not sold or used for
@@ -570,48 +666,55 @@ before the privacy policy is published at that address.
 14. Continuity: escrow and succession
 -------------------------------------
 
-14.1 Escrow arrangement. The Registry Operator maintains a written
-data-escrow agreement with an independent escrow agent. The deposit is 
-made at least every 30 days and consists of two layers:
+14.1 Escrow arrangement. The Registrant maintains, through the
+Registry Operator, a written data-escrow agreement with an
+independent escrow agent. The deposit is made at least every 30 days
+and consists of two layers:
 the public layer (the complete public database, including the
 database change log, with its checksum manifest) and a sealed layer
 (contact channels and other private data), which is never published
 and passes only to a successor operator under 14.2.
 
-14.2 Succession plan. The Registry Operator maintains a written
-succession plan, reviewed annually, that names the process by which
-a successor operator is selected (for example, transfer to a legal
-entity or to an established registry organization) and the steps for
-handing over operation. The escrow agreement empowers the escrow
-agent to act without the Operator's further involvement.
+14.2 Succession plan. The Registrant maintains a written succession
+plan, reviewed annually, that names the process by which a successor
+operator is selected and appointed — the first scheduled instance
+being the contemplated transfer of operation to viloocity B.V.,
+anticipated in 2027 (3.1) — and the steps for handing over operation.
+The escrow agreement empowers the escrow agent to act without the
+Registrant's or the Operator's further involvement.
 
-14.3 If operation ceases. If operation ceases with a successor, the
-successor continues under the succession plan and the IANA
-registration record is updated per the procedures of [RFC8141]. If
-operation ceases without a successor, the escrow agent publishes the
-escrow public layer in static form so that identifiers remain
-verifiable, and the IANA registration record is updated (for
-example, to mark resolution inactive). Identifiers remain
-syntactically valid URNs regardless of resolution status.
+14.3 If operation ceases. If the Registry Operator ceases to operate,
+the Registrant appoints a successor operator under the succession plan
+and the hand-over is published in the governance change log; the
+Registrant, the IANA registration record, and all assigned identifiers
+are unaffected, and no namespace change under [RFC8141] arises. If
+the registry ceases without a successor, the escrow agent publishes
+the escrow public layer in static form so that identifiers remain
+verifiable, and the IANA registration record is updated (for example,
+to mark resolution inactive). Identifiers remain syntactically valid
+URNs regardless of resolution status.
 
 
 15. Fees
 --------
 
 No fee is charged at launch for application, reg-segment assignment,
-recording, or use of the lookup API. Any future fee will be
-published in a new version of this document at least 90 days before
-taking effect, will never apply retroactively to identifiers already
-recorded, and will never condition the persistence of recorded
-identifiers on payment.
+recording, or use of the lookup API. Any future fee will be adopted
+by the Registrant and published in a new version of this document at
+least 90 days before taking effect, will never apply retroactively
+to identifiers already recorded, and will never condition the
+persistence of recorded identifiers on payment.
 
 
 16. Changes to these Rules
 --------------------------
 
-The Registry Operator maintains these Rules. Every change is
-recorded in the change log below with a version number and effective
-date. Material changes — to the assignment mechanism, uniqueness
+The Registrant maintains these Rules; the Registry Operator
+administers them. Every change is recorded in the change log below
+with a version number and effective date; a change of Registry
+Operator under 3.1 is recorded in the change log and does not, by
+itself, amend the substantive provisions of these Rules. Material
+changes — to the assignment mechanism, uniqueness
 policy, or resolution requirements — are published for public
 comment for at least 30 days before taking effect; other changes are
 published and notified to holders through the contact channel at
@@ -624,8 +727,12 @@ namespace-change procedures of [RFC8141].
 17. Contact
 -----------
 
+Registrant: Stichting AIBN Registry (stichting), statutory seat
+The Hague ('s-Gravenhage), Netherlands; KvK number to be recorded
+upon incorporation (3.1).
 Registry Operator: viloocity, eenmanszaak, the Netherlands (KvK 99461056).
-Postal address: Willem van Nieuwenhuizenlaan 24, 2493 CC Den Haag, Netherlands
+Postal address (Registrant and Registry Operator): Willem van
+Nieuwenhuizenlaan 24, 2493 CC Den Haag, Netherlands
 Email: aibn-admin@viloocity.press
 
 General and data-protection contact: aibn-privacy@viloocity.press.
@@ -641,7 +748,7 @@ References
 [RFC8141] Saint-Andre, P., Klensin, J., "Uniform Resource Names
            (URNs)", RFC 8141, April 2017.
 [AIBN-SCHEMA] AIBN Metadata Schema
-           (https://aibn.viloocity.press/schema/aibn-record-1.1.0.json).
+           (https://aibn.viloocity.press/schema/aibn-record-1.2.0.json).
 
 
 Change log
@@ -683,3 +790,47 @@ accepted, always public and never electable non-public) and its
 scheme-aware validation (6.4: Thema verified against the embedded
 list snapshot, BISAC format only) were added before first
 publication.
+
+Version 2 (draft): prepared together with version 3 of the namespace
+registration, which names Stichting AIBN Registry as the
+Registrant. This version separates the Registrant and Registry
+Operator roles: new 3.1 (the two-layer structure, the published
+operating agreement, the change-of-operator procedure, and the
+contemplated transfer of operation to viloocity B.V. upon its
+incorporation, anticipated in 2027); the assignment authority
+restated in section 3 and 4.4; escalation of rejected appeals to the
+Registrant (section 12); the controller role assigned to the
+Registrant and the processor role to the Registry Operator (13.1);
+operator succession separated from registry cessation (14.3); and
+the header, sections 15 to 17, and the contact block updated for both
+entities. Sections 6.5 to 6.8 introduced public manifestation
+entries and channel endpoints, periodic link checks and a public
+event log. Section 6.6 specified that the registry assigns no
+manifestation-level identifier. The draft envisaged taking effect
+upon incorporation of the Registrant.
+
+Version 3 (draft): prepared together with version 4 of the namespace
+registration. This draft supersedes the version 2 proposal and takes
+effect upon incorporation of the Registrant. Until then, version 1
+of 6 November 2026 remains effective.
+
+Revised section 6.6 consolidates former sections 6.6 to 6.8 and
+moves the explicit publicity rule from 6.5 to 6.6. Manifestation
+references and service endpoints remain public. Section 6.6 retains
+the work-level identifier rule and makes explicit that a
+manifestation reference does not constitute another AIBN. External
+identifiers remain identifiers in their originating systems.
+
+Section 6.6 clarifies when holders may deposit references and
+endpoints, allows channels to act as or through sponsoring holders,
+and requires rejection of exact duplicate manifestation entries.
+It clarifies the registry's limited role in commercial transactions.
+Deposits and updates are free at launch. Any future fees for these
+services are subject to section 15.
+
+The lastVerifiedDate field now records the most recent successful
+check. Section 6.6 retains periodic checks and public logging of
+accepted deposits and updates. It omits the former detailed rules
+on check methods and intervals, failed checks, event types and
+distribution of the event log. The [AIBN-SCHEMA] reference is
+updated from version 1.1.0 to 1.2.0.
